@@ -211,15 +211,23 @@ export default async function ChatPage({ searchParams }: PageProps) {
   let notificationsCount = 2;
 
   if (!(await hasDemoSession())) {
+    conversations = [];
+    messages = [];
+    attachments = [];
+    notificationsCount = 0;
+
     const supabase = await createClient();
-    const { data: conversationRows } = await supabase
+    const { data: conversationRows, error: conversationError } = await supabase
       .from("internal_conversations")
       .select(
-        "id, type, name, description, visibility, is_official, is_readonly, last_message_at, department_id, departments(name), internal_conversation_members(profile_id, role, profiles(full_name, email)), internal_messages(content, created_at, author_profile_id)"
+        "id, type, name, description, visibility, is_official, is_readonly, last_message_at, department_id, departments(name), internal_conversation_members(profile_id, role, profiles!internal_conversation_members_profile_tenant_fkey(full_name, email)), internal_messages!internal_messages_conversation_tenant_fkey(content, created_at, author_profile_id)"
       )
       .is("deleted_at", null)
       .order("last_message_at", { ascending: false, nullsFirst: false })
       .limit(50);
+    if (conversationError) {
+      console.error("[chat] conversations query failed", conversationError);
+    }
     conversations = (conversationRows ?? []) as unknown as ConversationRow[];
 
     const activeConversationId = selectedConversationId ?? conversations[0]?.id ?? null;
