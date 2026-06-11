@@ -1,27 +1,27 @@
-import { Building2, ClipboardList, CreditCard, FileBarChart, Gauge, Goal, Inbox, KeyRound, LogOut, MessageCircle, Paintbrush, PlugZap, Settings, Star, Timer, UserRoundCheck, Users } from "lucide-react";
+import { LogOut } from "lucide-react";
 import { logout } from "@/server/actions/auth";
 import type { AppSession } from "@/lib/auth/session";
 import { Button } from "@/components/ui/button";
 import { NavLink, type AppNavItem } from "@/components/app-shell/nav-link";
 
 const navItems: AppNavItem[] = [
-  { href: "/app/dashboard", label: "Dashboard", icon: Gauge },
-  { href: "/app/tickets", label: "Tickets", icon: Inbox },
-  { href: "/app/chat", label: "Chat", icon: MessageCircle },
-  { href: "/app/equipe", label: "Equipe", icon: UserRoundCheck },
-  { href: "/app/ponto", label: "Ponto", icon: ClipboardList },
-  { href: "/app/metas", label: "Metas", icon: Goal },
-  { href: "/app/avaliacoes", label: "Avaliacoes", icon: Star },
-  { href: "/app/sla", label: "SLA", icon: Timer },
-  { href: "/app/relatorios", label: "Relatorios", icon: FileBarChart },
-  { href: "/app/assinatura", label: "Assinatura", icon: CreditCard },
-  { href: "/app/departamentos", label: "Departamentos", icon: Building2 },
-  { href: "/app/configuracoes/integracoes", label: "Integracoes", icon: PlugZap },
-  { href: "/app/configuracoes/dominio", label: "Dominio", icon: Building2 },
-  { href: "/app/configuracoes/marca", label: "Marca", icon: Paintbrush },
-  { href: "/app/configuracoes/usuarios", label: "Usuarios", icon: Users },
-  { href: "/app/configuracoes/perfis", label: "Perfis", icon: KeyRound },
-  { href: "/app/configuracoes", label: "Configuracoes", icon: Settings }
+  { href: "/app/dashboard", label: "Dashboard", icon: "gauge" },
+  { href: "/app/tickets", label: "Tickets", icon: "inbox" },
+  { href: "/app/chat", label: "Chat", icon: "message" },
+  { href: "/app/equipe", label: "Equipe", icon: "userCheck" },
+  { href: "/app/ponto", label: "Ponto", icon: "clipboard" },
+  { href: "/app/metas", label: "Metas", icon: "goal" },
+  { href: "/app/avaliacoes", label: "Avaliacoes", icon: "star" },
+  { href: "/app/sla", label: "SLA", icon: "timer" },
+  { href: "/app/relatorios", label: "Relatorios", icon: "fileChart" },
+  { href: "/app/assinatura", label: "Assinatura", icon: "creditCard" },
+  { href: "/app/departamentos", label: "Departamentos", icon: "building" },
+  { href: "/app/configuracoes/integracoes", label: "Integracoes", icon: "plug" },
+  { href: "/app/configuracoes/dominio", label: "Dominio", icon: "building" },
+  { href: "/app/configuracoes/marca", label: "Marca", icon: "paintbrush" },
+  { href: "/app/configuracoes/usuarios", label: "Usuarios", icon: "users" },
+  { href: "/app/configuracoes/perfis", label: "Perfis", icon: "key" },
+  { href: "/app/configuracoes", label: "Configuracoes", icon: "settings" }
 ];
 
 export function AppShell({

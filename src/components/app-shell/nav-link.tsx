@@ -2,18 +2,60 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { LucideIcon } from "lucide-react";
+import {
+  Building2,
+  ClipboardList,
+  CreditCard,
+  FileBarChart,
+  Gauge,
+  Goal,
+  Inbox,
+  KeyRound,
+  LogOut,
+  MessageCircle,
+  Paintbrush,
+  PlugZap,
+  Settings,
+  Star,
+  Timer,
+  UserRoundCheck,
+  Users,
+  type LucideIcon
+} from "lucide-react";
 import { cn } from "@/lib/utils";
+
+const icons = {
+  building: Building2,
+  clipboard: ClipboardList,
+  creditCard: CreditCard,
+  fileChart: FileBarChart,
+  gauge: Gauge,
+  goal: Goal,
+  inbox: Inbox,
+  key: KeyRound,
+  logout: LogOut,
+  message: MessageCircle,
+  paintbrush: Paintbrush,
+  plug: PlugZap,
+  settings: Settings,
+  star: Star,
+  timer: Timer,
+  userCheck: UserRoundCheck,
+  users: Users
+} satisfies Record<string, LucideIcon>;
+
+export type AppNavIcon = keyof typeof icons;
 
 export type AppNavItem = {
   href: string;
   label: string;
-  icon: LucideIcon;
+  icon: AppNavIcon;
 };
 
 export function NavLink({ item }: { item: AppNavItem }) {
   const pathname = usePathname();
   const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
+  const Icon = icons[item.icon];
 
   return (
     <Link
@@ -24,7 +66,7 @@ export function NavLink({ item }: { item: AppNavItem }) {
         isActive && "bg-muted font-medium text-foreground"
       )}
     >
-      <item.icon size={18} />
+      <Icon size={18} />
       <span>{item.label}</span>
     </Link>
   );
