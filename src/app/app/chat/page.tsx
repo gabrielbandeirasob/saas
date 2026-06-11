@@ -16,6 +16,8 @@ import { hasDemoSession } from "@/lib/demo/auth";
 import { demoDepartments, demoProfiles, demoTickets } from "@/lib/demo/data";
 import { createClient } from "@/lib/supabase/server";
 
+export const dynamic = "force-dynamic";
+
 type PageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };

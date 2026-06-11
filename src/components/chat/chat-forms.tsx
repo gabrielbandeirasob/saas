@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useRef, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { Archive, Bell, Hash, MessageSquarePlus, Paperclip, Pin, Send, Smile, Ticket } from "lucide-react";
 import {
   archiveConversation,
@@ -28,11 +29,18 @@ export function NewConversationForm({
   profiles: Option[];
   departments: Option[];
 }) {
+  const router = useRouter();
   const [state, action, pending] = useActionState(createInternalConversation, initialState);
   const [type, setType] = useState("direct");
 
   return (
-    <form action={action} className="space-y-3">
+    <form
+      action={async (formData) => {
+        await action(formData);
+        router.refresh();
+      }}
+      className="space-y-3"
+    >
       <div className="flex items-center gap-2">
         <MessageSquarePlus size={18} className="text-primary" />
         <h2 className="text-sm font-semibold">Nova conversa</h2>
