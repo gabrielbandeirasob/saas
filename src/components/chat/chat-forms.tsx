@@ -95,7 +95,7 @@ export function NewConversationForm({
         <Hash size={16} />
         Criar
       </Button>
-      {state.message ? <p className="text-xs text-muted-foreground">{state.message}</p> : null}
+      {state.message ? <p className="rounded-md bg-muted px-3 py-2 text-xs text-foreground">{state.message}</p> : null}
     </form>
   );
 }
@@ -149,7 +149,9 @@ export function MessageComposer({
         }}
       />
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs text-muted-foreground">{state.message || "Enter envia, Shift + Enter quebra linha."}</p>
+        <p className={state.message ? "rounded-md bg-muted px-3 py-2 text-xs text-foreground" : "text-xs text-muted-foreground"}>
+          {state.message || "Enter envia, Shift + Enter quebra linha."}
+        </p>
         <Button disabled={pending}>
           <Send size={16} />
           Enviar

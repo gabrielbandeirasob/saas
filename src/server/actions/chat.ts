@@ -180,7 +180,10 @@ export async function createInternalConversation(_state: ActionState, formData: 
     .select("id")
     .single();
 
-  if (error || !conversation) return { message: "Nao foi possivel criar a conversa." };
+  if (error || !conversation) {
+    console.error("[chat] create conversation failed", error);
+    return { message: error?.message ?? "Nao foi possivel criar a conversa." };
+  }
 
   const members = [{ tenant_id: session.tenantId, conversation_id: conversation.id, profile_id: session.userId, role: "owner" }];
   if (parsed.data.type === "direct" && parsed.data.targetProfileId) {
@@ -259,7 +262,10 @@ export async function sendInternalMessage(_state: ActionState, formData: FormDat
     })
     .select("id")
     .single();
-  if (error || !message) return { message: "Nao foi possivel enviar a mensagem." };
+  if (error || !message) {
+    console.error("[chat] send message failed", error);
+    return { message: error?.message ?? "Nao foi possivel enviar a mensagem." };
+  }
 
   const mentions = extractMentions(content);
   if (mentions.length > 0) {
